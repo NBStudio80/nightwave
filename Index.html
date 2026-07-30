@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="NightWave - Premium adult content discovery platform">
+
+  <title>NightWave — Premium Content Discovery</title>
+
+  <style>
+    /* ==========================================
+       RESET + VARIABLES
+    ========================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #090a10;
+      --bg-soft: #10121b;
+      --card: #151824;
+      --card-hover: #1c2030;
+      --border: #292e40;
+
+      --text: #f7f8fc;
+      --muted: #9ba2b5;
+
+      --primary: #7c3aed;
+      --primary-light: #9f67ff;
+      --primary-dark: #5b21b6;
+
+      --danger: #ef4444;
+
+      --max-width: 1200px;
+      --radius: 18px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+
+      color: var(--text);
+
+      background:
+        radial-gradient(
+          circle at 50% -10%,
+          rgba(124, 58, 237, 0.28),
+          transparent 35%
+        ),
+        var(--bg);
+
+      font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(
+        calc(100% - 32px),
+        var(--max-width)
+      );
+
+      margin-inline: auto;
+    }
+
+
+    /* ==========================================
+       AGE GATE
+    ========================================== */
+
+    .age-gate {
+      position: fixed;
+      inset: 0;
+
+      z-index: 10000;
+
+      display: grid;
+      place-items: center;
+
+      padding: 20px;
+
+      background:
+        rgba(4, 5, 9, 0.96);
+
+      backdrop-filter: blur(15px);
+    }
+
+    .age-box {
+      width: min(100%, 480px);
+
+      padding: 38px 30px;
+
+      text-align: center;
+
+      background:
+        linear-gradient(
+          145deg,
+          #1a1d2a,
+          #10121a
+        );
+
+      border:
+        1px solid
+        rgba(255, 255, 255, 0.1);
+
+      border-radius: 24px;
+
+      box-shadow:
+        0 30px 100px
+        rgba(0, 0, 0, 0.65);
+    }
+
+    .age-icon {
+      width: 78px;
+      height: 78px;
+
+      display: grid;
+      place-items: center;
+
+      margin: 0 auto 20px;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          135deg,
+          var(--primary-light),
+          var(--primary-dark)
+        );
+
+      border-radius: 50%;
+
+      font-size: 1.65rem;
+      font-weight: 900;
+    }
+
+    .age-box h1 {
+      font-size: 2rem;
+
+      margin-bottom: 12px;
+    }
+
+    .age-box p {
+      color: var(--muted);
+
+      line-height: 1.7;
+
+      margin-bottom: 25px;
+    }
+
+    .age-buttons {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap: 12px;
+    }
+
+    .age-button {
+      min-height: 48px;
+
+      border-radius: 12px;
+
+      border:
+        1px solid
+        var(--border);
+
+      font-weight: 750;
+
+      transition:
+        transform 0.2s,
+        opacity 0.2s;
+    }
+
+    .age-button:hover {
+      transform:
+        translateY(-2px);
+    }
+
+    .age-yes {
+      color: white;
+
+      background:
+        var(--primary);
+
+      border-color:
+        var(--primary);
+    }
+
+    .age-no {
+      color: var(--text);
+
+      background:
+        #202432;
+    }
+
+    .age-note {
+      display: block;
+
+      margin-top: 18px;
+
+      color: #737b8f;
+
+      font-size: 0.78rem;
+
+      line-height: 1.5;
+    }
+
+
+    /* ==========================================
+       HEADER
+    ========================================== */
+
+    .header {
+      position: sticky;
+      top: 0;
+
+      z-index: 100;
+
+      border-bottom:
+        1px solid
+        rgba(255, 255, 255, 0.07);
+
+      background:
+        rgba(9, 10, 16, 0.82);
+
+      backdrop-filter:
+        blur(16px);
+    }
+
+    .header-inner {
+      min-height: 70px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+
+      gap: 10px;
+
+      font-size: 1.25rem;
+      font-weight: 900;
+
+      letter-spacing: -0.5px;
+    }
+
+    .brand-mark {
+      width: 39px;
+      height: 39px;
+
+      display: grid;
+      place-items: center;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          135deg,
+          var(--primary-light),
+          var(--primary-dark)
+        );
+
+      border-radius: 12px;
+
+      box-shadow:
+        0 8px 25px
+        rgba(124, 58, 237, 0.35);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+
+      gap: 24px;
+    }
+
+    .nav a {
+      color: var(--muted);
+
+      font-size: 0.93rem;
+      font-weight: 650;
+
+      transition:
+        color 0.2s;
+    }
+
+    .nav a:hover {
+      color: white;
+    }
+
+    .header-action {
+      padding:
+        10px 17px;
+
+      color: white;
+
+      background:
+        var(--primary);
+
+      border-radius: 10px;
+
+      font-size: 0.88rem;
+      font-weight: 750;
+
+      transition:
+        background 0.2s,
+        transform 0.2s;
+    }
+
+    .header-action:hover {
+      background:
+        var(--primary-light);
+
+      transform:
+        translateY(-2px);
+    }
+
+    .menu-button {
+      display: none;
+
+      width: 42px;
+      height: 42px;
+
+      color: white;
+
+      background:
+        var(--card);
+
+      border:
+        1px solid
+        var(--border);
+
+      border-radius: 10px;
+
+      font-size: 1.1rem;
+    }
+
+
+    /* ==========================================
+       HERO
+    ========================================== */
+
+    .hero {
+      position: relative;
+
+      min-height: 620px;
+
+      display: grid;
+      place-items: center;
+
+      padding:
+        100px 0 80px;
+
+      text-align: center;
+
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+
+      position: absolute;
+
+      width: 600px;
+      height: 600px;
+
+      left: 50%;
+      top: 0;
+
+      transform:
+        translateX(-50%);
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(124, 58, 237, 0.18),
+          transparent 65%
+        );
+
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+
+      width: min(
+        100%,
+        850px
+      );
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+
+      gap: 8px;
+
+      padding:
+        8px 14px;
+
+      margin-bottom: 23px;
+
+      color:
+        #d9c4ff;
+
+      background:
+        rgba(124, 58, 237, 0.13);
+
+      border:
+        1px solid
+        rgba(159, 103, 255, 0.25);
+
+      border-radius:
+        999px;
+
+      font-size:
+        0.82rem;
+
+      font-weight:
+        750;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+
+      background:
+        #a855f7;
+
+      border-radius:
+        50%;
+
+      box-shadow:
+        0 0 12px
+        #a855f7;
+    }
+
+    .hero h1 {
+      max-width:
+        850px;
+
+      margin:
+        0 auto 22px;
+
+      font-size:
+        clamp(
+          2.6rem,
+          7vw,
+          5.6rem
+        );
+
+      line-height:
+        0.98;
+
+      letter-spacing:
+        -0.06em;
+    }
+
+    .hero h1 span {
+      color:
+        transparent;
+
+      background:
+        linear-gradient(
+          90deg,
+          #b58cff,
+          #7c3aed,
+          #d6b9ff
+        );
+
+      background-clip:
+        text;
+
+      -webkit-background-clip:
+        text;
+    }
+
+    .hero-description {
+      max-width:
+        650px;
+
+      margin:
+        0 auto 35px;
+
+      color:
+        var(--muted);
+
+      font-size:
+        1.05rem;
+
+      line-height:
+        1.8;
+    }
+
+    .hero-search {
+      width:
+        min(
+          100%,
+          720px
+        );
+
+      margin:
+        auto;
+
+      display:
+        flex;
+
+      padding:
+        7px;
+
+      background:
+        rgba(
+          21,
+          24,
+          36,
+          0.92
+        );
+
+      border:
+        1px solid
+        rgba(
+          255,
+          255,
+          255,
+          0.1
+        );
+
+      border-radius:
+        17px;
+
+      box-shadow:
+        0 25px 70px
+        rgba(
+          0,
+          0,
+          0,
+          0.35
+        );
+    }
+
+    .hero-search input {
+      flex:
+        1;
+
+      min-width:
+        0;
+
+      height:
+        55px;
+
+      padding:
+        0 18px;
+
+      color:
+        white;
+
+      background:
+        transparent;
+
+      border:
+        0;
+
+      outline:
+        0;
+
+      font-size:
+        1rem;
+    }
+
+    .hero-search input::placeholder {
+      color:
+        #737b8e;
+    }
+
+    .hero-search button {
+      min-width:
+        130px;
+
+      padding:
+        0 20px;
+
+      color:
+        white;
+
+      background:
+        var(--primary);
+
+      border:
+        0;
+
+      border-radius:
+        12px;
+
+      font-weight:
+        800;
+
+      transition:
+        background 0.2s,
+        transform 0.2s;
+    }
+
+    .hero-search button:hover {
+      background:
+        var(--primary-light);
+
+      transform:
+        translateY(-1px);
+    }
+
+    .popular-searches {
+      display:
+        flex;
+
+      justify-content:
+        center;
+
+      flex-wrap:
+        wrap;
+
+      gap:
+        9px;
+
+      margin-top:
+        20px;
+
+      color:
+        #737b8f;
+
+      font-size:
+        0.82rem;
+    }
+
+    .popular-searches button {
+      padding:
+        6px 11px;
+
+      color:
+        #aab2c4;
+
+      background:
+        transparent;
+
+      border:
+        1px solid
+        var(--border);
+
+      border-radius:
+        999px;
+
+      transition:
+        0.2s;
+    }
+
+    .popular-searches button:hover {
+      color:
+        white;
+
+      border-color:
+        var(--primary);
+    }
+
+
+    /* ==========================================
+       TRUST BAR
+    ========================================== */
+
+    .trust-bar {
+      padding:
+        25px 0;
+
+      border-top:
+        1px solid
+        var(--border);
+
+      border-bottom:
+        1px solid
+        var(--border);
+
+      background:
+        rgba(
+          255,
+          255,
+          255,
+          0.015
+        );
+    }
+
+    .trust-grid {
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(
+          4,
+          1fr
+        );
+
+      gap:
+        20px;
+    }
+
+    .trust-item {
+      display:
+        flex;
+
+      justify-content:
+        center;
+
+      align-items:
+        center;
+
+      gap:
+        10px;
+
+      color:
+        var(--muted);
+
+      font-size:
+        0.88rem;
+
+      font-weight:
+        650;
+    }
+
+    .trust-icon {
+      width:
+        34px;
+
+      height:
+        34px;
+
+      display:
+        grid;
+
+      place-items:
+        center;
+
+      color:
+        #c9a8ff;
+
+      background:
+        rgba(
+          124,
+          58,
+          237,
+          0.13
+        );
+
+      border-radius:
+        9px;
+    }
+
+
+    /* ==========================================
+       SECTION
+    ========================================== */
+
+    .section {
+      padding:
+        95px 0;
+    }
+
+    .section-heading {
+      display:
+        flex;
+
+      align-items:
+        end;
+
+      justify-content:
+        space-between;
+
+      gap:
+        25px;
+
+      margin-bottom:
+        32px;
+    }
+
+    .section-heading h2 {
+      font-size:
+        clamp(
+          1.8rem,
+          4vw,
+          2.7rem
+        );
+
+      letter-spacing:
+        -0.04em;
+
+      margin-bottom:
+        9px;
+    }
+
+    .section-heading p {
+      max-width:
+        570px;
+
+      color:
+        var(--muted);
+
+      line-height:
+        1.7;
+    }
+
+    .view-all {
+      flex:
+        0 0 auto;
+
+      color:
+        #b98dff;
+
+      font-size:
+        0.9rem;
+
+      font-weight:
+        750;
+    }
+
+
+    /* ==========================================
+       CATEGORY CARDS
+    ========================================== */
+
+    .category-grid {
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(
+          4,
+          1fr
+        );
+
+      gap:
+        16px;
+    }
+
+    .category-card {
+      position:
+        relative;
+
+      min-height:
+        200px;
+
+      display:
+        flex;
+
+      align-items:
+        end;
+
+      padding:
+        20px;
+
+      overflow:
+        hidden;
+
+      background:
+        var(--card);
+
+      border:
+        1px solid
+        var(--border);
+
+      border-radius:
+        var(--radius);
+
+      transition:
+        transform 0.25s,
+        border-color 0.25s;
+    }
+
+    .category-card:hover {
+      transform:
+        translateY(-5px);
+
+      border-color:
+        rgba(
+          159,
+          103,
+          255,
+          0.6
+        );
+    }
+
+    .category-card::before {
+      content:
+        "";
+
+      position:
+        absolute;
+
+      inset:
+        0;
+
+      background:
+        linear-gradient(
+          180deg,
+          transparent,
+          rgba(
+            0,
+            0,
+            0,
+            0.78
+          )
+        );
+    }
+
+    .category-card::after {
+      content:
+        "";
+
+      position:
+        absolute;
+
+      width:
+        160px;
+
+      height:
+        160px;
+
+      top:
+        -45px;
+
+      right:
+        -45px;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(
+            159,
+            103,
+            255,
+            0.55
+          ),
+          transparent 68%
+        );
+    }
+
+    .category-content {
+      position:
+        relative;
+
+      z-index:
+        1;
+    }
+
+    .category-number {
+      display:
+        block;
+
+      margin-bottom:
+        8px;
+
+      color:
+        #c3a0ff;
+
+      font-size:
+        0.78rem;
+
+      font-weight:
+        750;
+    }
+
+    .category-card h3 {
+      font-size:
+        1.18rem;
+
+      margin-bottom:
+        5px;
+    }
+
+    .category-card p {
+      color:
+        #a3aabd;
+
+      font-size:
+        0.82rem;
+    }
+
+
+    /* ==========================================
+       FEATURED GRID
+    ========================================== */
+
+    .featured {
+      background:
+        var(--bg-soft);
+
+      border-top:
+        1px solid
+        var(--border);
+
+      border-bottom:
+        1px solid
+        var(--border);
+    }
+
+    .content-grid {
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(
+          4,
+          1fr
+        );
+
+      gap:
+        17px;
+    }
+
+    .content-card {
+      overflow:
+        hidden;
+
+      background:
+        var(--card);
+
+      border:
+        1px solid
+        var(--border);
+
+      border-radius:
+        15px;
+
+      transition:
+        transform 0.25s,
+        border-color 0.25s,
+        box-shadow 0.25s;
+    }
+
+    .content-card:hover {
+      transform:
+        translateY(-5px);
+
+      border-color:
+        #4b4164;
+
+      box-shadow:
+        0 18px 45px
+        rgba(
+          0,
+          0,
+          0,
+          0.25
+        );
+    }
+
+    .content-image {
+      position:
+        relative;
+
+      aspect-ratio:
+        16 / 10;
+
+      overflow:
+        hidden;
+
+      background:
+        linear-gradient(
+          135deg,
+          #2d1d4a,
+          #151927
+        );
+    }
+
+    .content-image img {
+      width:
+        100%;
+
+      height:
+        100%;
+
+      object-fit:
+        cover;
+
+      opacity:
+        0.75;
+
+      transition:
+        transform 0.35s;
+    }
+
+    .content-card:hover
+    .content-image img {
+      transform:
+        scale(1.07);
+    }
+
+    .content-label {
+      position:
+        absolute;
+
+      top:
+        10px;
+
+      left:
+        10px;
+
+      padding:
+        5px 8px;
+
+      color:
+        white;
+
+      background:
+        rgba(
+          0,
+          0,
+          0,
+          0.68
+        );
+
+      border-radius:
+        7px;
+
+      font-size:
+        0.7rem;
+
+      font-weight:
+        750;
+    }
+
+    .content-info {
+      padding:
+        14px;
+    }
+
+    .content-title {
+      min-height:
+        42px;
+
+      font-size:
+        0.92rem;
+
+      line-height:
+        1.45;
+    }
+
+    .content-meta {
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      gap:
+        8px;
+
+      margin-top:
+        10px;
+
+      color:
+        #81899b;
+
+      font-size:
+        0.75rem;
+    }
+
+
+    /* ==========================================
+       FEATURES
+    ========================================== */
+
+    .feature-grid {
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(
+          3,
+          1fr
+        );
+
+      gap:
+        18px;
+    }
+
+    .feature-card {
+      padding:
+        27px;
+
+      background:
+        var(--card);
+
+      border:
+        1px solid
+        var(--border);
+
+      border-radius:
+        var(--radius);
+    }
+
+    .feature-icon {
+      width:
+        51px;
+
+      height:
+        51px;
+
+      display:
+        grid;
+
+      place-items:
+        center;
+
+      margin-bottom:
+        20px;
+
+      color:
+        #d6b9ff;
+
+      background:
+        rgba(
+          124,
+          58,
+          237,
+          0.15
+        );
+
+      border-radius:
+        14px;
+
+      font-size:
+        1.25rem;
+    }
+
+    .feature-card h3 {
+      margin-bottom:
+        9px;
+
+      font-size:
+        1.1rem;
+    }
+
+    .feature-card p {
+      color:
+        var(--muted);
+
+      font-size:
+        0.9rem;
+
+      line-height:
+        1.75;
+    }
+
+
+    /* ==========================================
+       CTA
+    ========================================== */
+
+    .cta {
+      padding:
+        0 0 100px;
+    }
+
+    .cta-box {
+      position:
+        relative;
+
+      padding:
+        75px 25px;
+
+      text-align:
+        center;
+
+      overflow:
+        hidden;
+
+      background:
+        linear-gradient(
+          135deg,
+          #371878,
+          #1c1140
+        );
+
+      border:
+        1px solid
+        rgba(
+          202,
+          164,
+          255,
+          0.22
+        );
+
+      border-radius:
+        27px;
+    }
+
+    .cta-box::before,
+    .cta-box::after {
+      content:
+        "";
+
+      position:
+        absolute;
+
+      width:
+        330px;
+
+      height:
+        330px;
+
+      border-radius:
+        50%;
+
+      background:
+        rgba(
+          255,
+          255,
+          255,
+          0.05
+        );
+    }
+
+    .cta-box::before {
+      top:
+        -220px;
+
+      left:
+        -100px;
+    }
+
+    .cta-box::after {
+      bottom:
+        -240px;
+
+      right:
+        -90px;
+    }
+
+    .cta-content {
+      position:
+        relative;
+
+      z-index:
+        1;
+    }
+
+    .cta h2 {
+      max-width:
+        650px;
+
+      margin:
+        auto;
+
+      font-size:
+        clamp(
+          2rem,
+          5vw,
+          3.5rem
+        );
+
+      letter-spacing:
+        -0.05em;
+    }
+
+    .cta p {
+      max-width:
+        560px;
+
+      margin:
+        18px auto 28px;
+
+      color:
+        #d4c6eb;
+
+      line-height:
+        1.75;
+    }
+
+    .cta-button {
+      display:
+        inline-flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        center;
+
+      min-height:
+        50px;
+
+      padding:
+        0 24px;
+
+      color:
+        #32105f;
+
+      background:
+        white;
+
+      border-radius:
+        12px;
+
+      font-weight:
+        850;
+
+      transition:
+        transform 0.2s;
+    }
+
+    .cta-button:hover {
+      transform:
+        translateY(-3px);
+    }
+
+
+    /* ==========================================
+       FOOTER
+    ========================================== */
+
+    footer {
+      padding:
+        40px 0 25px;
+
+      border-top:
+        1px solid
+        var(--border);
+    }
+
+    .footer-top {
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      gap:
+        30px;
+
+      padding-bottom:
+        35px;
+    }
+
+    .footer-description {
+      max-width:
+        430px;
+
+      margin-top:
+        15px;
+
+      color:
+        var(--muted);
+
+      font-size:
+        0.86rem;
+
+      line-height:
+        1.7;
+    }
+
+    .footer-links {
+      display:
+        flex;
+
+      gap:
+        25px;
+
+      flex-wrap:
+        wrap;
+
+      align-content:
+        start;
+    }
+
+    .footer-links a {
+      color:
+        #9ca4b7;
+
+      font-size:
+        0.85rem;
+    }
+
+    .footer-links a:hover {
+      color:
+        white;
+    }
+
+    .footer-bottom {
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      gap:
+        15px;
+
+      padding-top:
+        22px;
+
+      border-top:
+        1px solid
+        var(--border);
+
+      color:
+        #6f7789;
+
+      font-size:
+        0.78rem;
+    }
+
+
+    /* ==========================================
+       TOAST
+    ========================================== */
+
+    .toast {
+      position:
+        fixed;
+
+      left:
+        50%;
+
+      bottom:
+        25px;
+
+      z-index:
+        999;
+
+      padding:
+        13px 18px;
+
+      color:
+        white;
+
+      background:
+        #252a38;
+
+      border:
+        1px solid
+        #3b4255;
+
+      border-radius:
+        12px;
+
+      box-shadow:
+        0 15px 40px
+        rgba(
+          0,
+          0,
+          0,
+          0.4
+        );
+
+      transform:
+        translate(
+          -50%,
+          100px
+        );
+
+      opacity:
+        0;
+
+      transition:
+        0.3s;
+
+      pointer-events:
+        none;
+    }
+
+    .toast.show {
+      transform:
+        translate(
+          -50%,
+          0
+        );
+
+      opacity:
+        1;
+    }
+
+
+    /* ==========================================
+       RESPONSIVE
+    ========================================== */
+
+    @media (
+      max-width: 950px
+    ) {
+
+      .category-grid,
+      .content-grid {
+        grid-template-columns:
+          repeat(
+            2,
+            1fr
+          );
+      }
+
+      .trust-grid {
+        grid-template-columns:
+          repeat(
+            2,
+            1fr
+          );
+      }
+
+    }
+
+    @media (
+      max-width: 700px
+    ) {
+
+      .nav,
+      .header-action {
+        display:
+          none;
+      }
+
+      .menu-button {
+        display:
+          grid;
+
+        place-items:
+          center;
+      }
+
+      .hero {
+        min-height:
+          580px;
+
+        padding:
+          75px 0 60px;
+      }
+
+      .hero-search {
+        display:
+          grid;
+
+        padding:
+          6px;
+      }
+
+      .hero-search input {
+        width:
+          100%;
+
+        height:
+          52px;
+      }
+
+      .hero-search button {
+        width:
+          100%;
+
+        min-height:
+          50px;
+      }
+
+      .section {
+        padding:
+          70px 0;
+      }
+
+      .section-heading {
+        display:
+          block;
+      }
+
+      .view-all {
+        display:
+          inline-block;
+
+        margin-top:
+          15px;
+      }
+
+      .feature-grid {
+        grid-template-columns:
+          1fr;
+      }
+
+      .footer-top,
+      .footer-bottom {
+        display:
+          block;
+      }
+
+      .footer-links {
+        margin-top:
+          28px;
+      }
+
+      .footer-bottom p + p {
+        margin-top:
+          10px;
+      }
+
+    }
+
+    @media (
+      max-width: 480px
+    ) {
+
+      .container {
+        width:
+          min(
+            calc(100% - 20px),
+            var(--max-width)
+          );
+      }
+
+      .category-grid,
+      .content-grid {
+        grid-template-columns:
+          1fr;
+      }
+
+      .trust-grid {
+        grid-template-columns:
+          1fr 1fr;
+
+        gap:
+          18px 10px;
+      }
+
+      .trust-item {
+        font-size:
+          0.75rem;
+
+        text-align:
+          center;
+
+        flex-direction:
+          column;
+      }
+
+      .age-box {
+        padding:
+          30px 20px;
+      }
+
+      .age-buttons {
+        grid-template-columns:
+          1fr;
+      }
+
+      .cta-box {
+        padding:
+          60px 18px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body class="locked">
+
+  <!-- =====================================
+       18+ AGE GATE
+  ====================================== -->
+
+  <section
+    class="age-gate"
+    id="ageGate"
+  >
+
+    <div class="age-box">
+
+      <div class="age-icon">
+        18+
+      </div>
+
+      <h1>
+        বয়স নিশ্চিত করুন
+      </h1>
+
+      <p>
+        এই ওয়েবসাইটটি শুধুমাত্র
+        প্রাপ্তবয়স্ক ব্যবহারকারীদের জন্য।
+        প্রবেশ করার মাধ্যমে আপনি নিশ্চিত
+        করছেন যে আপনার বয়স কমপক্ষে
+        ১৮ বছর।
+      </p>
+
+      <div class="age-buttons">
+
+        <button
+          class="age-button age-yes"
+          id="ageYes"
+        >
+          আমার বয়স ১৮+
+        </button>
+
+        <button
+          class="age-button age-no"
+          id="ageNo"
+        >
+          আমি ১৮ বছরের কম
+        </button>
+
+      </div>
+
+      <small class="age-note">
+        আপনার এলাকার আইন ও নিয়ম মেনে
+        ওয়েবসাইটটি ব্যবহার করুন।
+      </small>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       HEADER
+  ====================================== -->
+
+  <header class="header">
+
+    <div class="container header-inner">
+
+      <a
+        href="#home"
+        class="brand"
+      >
+
+        <span class="brand-mark">
+          N
+        </span>
+
+        <span>
+          NightWave
+        </span>
+
+      </a>
+
+      <nav class="nav">
+
+        <a href="#categories">
+          ক্যাটাগরি
+        </a>
+
+        <a href="#featured">
+          জনপ্রিয়
+        </a>
+
+        <a href="#features">
+          ফিচার
+        </a>
+
+        <a href="#about">
+          আমাদের সম্পর্কে
+        </a>
+
+      </nav>
+
+      <a
+        href="#featured"
+        class="header-action"
+      >
+        Explore Now
+      </a>
+
+      <button
+        class="menu-button"
+        id="menuButton"
+        aria-label="Open menu"
+      >
+        ☰
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- =====================================
+       HERO
+  ====================================== -->
+
+  <main>
+
+    <section
+      class="hero"
+      id="home"
+    >
+
+      <div class="container hero-content">
+
+        <div class="eyebrow">
+
+          <span class="eyebrow-dot"></span>
+
+          Adults Only • 18+
+
+        </div>
+
+        <h1>
+          Discover your
+          <span>
+            private world
+          </span>
+        </h1>
+
+        <p class="hero-description">
+
+          NightWave হলো প্রাপ্তবয়স্কদের জন্য
+          একটি আধুনিক কনটেন্ট ডিসকভারি
+          প্ল্যাটফর্ম। সহজ সার্চ, সুন্দর
+          ক্যাটাগরি এবং ব্যক্তিগত ব্রাউজিং
+          অভিজ্ঞতা এক জায়গায়।
+
+        </p>
+
+        <form
+          class="hero-search"
+          id="heroSearch"
+        >
+
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="আপনার পছন্দের কনটেন্ট খুঁজুন..."
+            autocomplete="off"
+          >
+
+          <button type="submit">
+            🔍 সার্চ করুন
+          </button>
+
+        </form>
+
+        <div class="popular-searches">
+
+          <span>
+            জনপ্রিয়:
+          </span>
+
+          <button
+            type="button"
+            data-search="Trending"
+          >
+            Trending
+          </button>
+
+          <button
+            type="button"
+            data-search="New"
+          >
+            New
+          </button>
+
+          <button
+            type="button"
+            data-search="Popular"
+          >
+            Popular
+          </button>
+
+          <button
+            type="button"
+            data-search="Premium"
+          >
+            Premium
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         TRUST BAR
+    ====================================== -->
+
+    <section class="trust-bar">
+
+      <div class="container trust-grid">
+
+        <div class="trust-item">
+
+          <span class="trust-icon">
+            🔞
+          </span>
+
+          <span>
+            শুধুমাত্র ১৮+
+          </span>
+
+        </div>
+
+        <div class="trust-item">
+
+          <span class="trust-icon">
+            🔒
+          </span>
+
+          <span>
+            ব্যক্তিগত ব্রাউজিং
+          </span>
+
+        </div>
+
+        <div class="trust-item">
+
+          <span class="trust-icon">
+            ⚡
+          </span>
+
+          <span>
+            দ্রুত সার্চ
+          </span>
+
+        </div>
+
+        <div class="trust-item">
+
+          <span class="trust-icon">
+            ✨
+          </span>
+
+          <span>
+            আধুনিক অভিজ্ঞতা
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         CATEGORIES
+    ====================================== -->
+
+    <section
+      class="section"
+      id="categories"
+    >
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+
+            <h2>
+              পছন্দের ক্যাটাগরি
+            </h2>
+
+            <p>
+              আপনার পছন্দ অনুযায়ী
+              বিভিন্ন ধরনের কনটেন্ট
+              সহজে খুঁজে নিন।
+            </p>
+
+          </div>
+
+          <a
+            href="#featured"
+            class="view-all"
+          >
+            সব দেখুন →
+          </a>
+
+        </div>
+
+        <div class="category-grid">
+
+          <a
+            href="#featured"
+            class="category-card"
+          >
+
+            <div class="category-content">
+
+              <span class="category-number">
+                01
+              </span>
+
+              <h3>
+                Trending
+              </h3>
+
+              <p>
+                বর্তমানে জনপ্রিয়
+              </p>
+
+            </div>
+
+          </a>
+
+          <a
+            href="#featured"
+            class="category-card"
+          >
+
+            <div class="category-content">
+
+              <span class="category-number">
+                02
+              </span>
+
+              <h3>
+                New Releases
+              </h3>
+
+              <p>
+                নতুন সংযোজন
+              </p>
+
+            </div>
+
+          </a>
+
+          <a
+            href="#featured"
+            class="category-card"
+          >
+
+            <div class="category-content">
+
+              <span class="category-number">
+                03
+              </span>
+
+              <h3>
+                Most Viewed
+              </h3>
+
+              <p>
+                সবচেয়ে বেশি দেখা
+              </p>
+
+            </div>
+
+          </a>
+
+          <a
+            href="#featured"
+            class="category-card"
+          >
+
+            <div class="category-content">
+
+              <span class="category-number">
+                04
+              </span>
+
+              <h3>
+                Premium
+              </h3>
+
+              <p>
+                নির্বাচিত সংগ্রহ
+              </p>
+
+            </div>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FEATURED CONTENT
+    ====================================== -->
+
+    <section
+      class="section featured"
+      id="featured"
+    >
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+
+            <h2>
+              Featured Collection
+            </h2>
+
+            <p>
+              জনপ্রিয় ও নির্বাচিত
+              কনটেন্টের একটি ডেমো
+              প্রিভিউ গ্রিড।
+            </p>
+
+          </div>
+
+          <a
+            href="#home"
+            class="view-all"
+          >
+            আরও দেখুন →
+          </a>
+
+        </div>
+
+        <div
+          class="content-grid"
+          id="contentGrid"
+        >
+
+          <!-- JavaScript দিয়ে কার্ড তৈরি হবে -->
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FEATURES
+    ====================================== -->
+
+    <section
+      class="section"
+      id="features"
+    >
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+
+            <h2>
+              কেন NightWave?
+            </h2>
+
+            <p>
+              পরিষ্কার ডিজাইন এবং
+              সহজ নেভিগেশনের মাধ্যমে
+              উন্নত ব্রাউজিং অভিজ্ঞতা।
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="feature-grid">
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              🔎
+            </div>
+
+            <h3>
+              দ্রুত কনটেন্ট সার্চ
+            </h3>
+
+            <p>
+              প্রয়োজনীয় কনটেন্ট
+              দ্রুত খুঁজে পাওয়ার জন্য
+              সহজ ও পরিষ্কার সার্চ
+              ইন্টারফেস।
+            </p>
+
+          </article>
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              🗂️
+            </div>
+
+            <h3>
+              সহজ ক্যাটাগরি
+            </h3>
+
+            <p>
+              সাজানো ক্যাটাগরি
+              ব্যবহার করে পছন্দের
+              বিষয় দ্রুত খুঁজে নিন।
+            </p>
+
+          </article>
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              📱
+            </div>
+
+            <h3>
+              মোবাইল-ফ্রেন্ডলি
+            </h3>
+
+            <p>
+              ফোন, ট্যাবলেট এবং
+              ডেস্কটপ—সব ধরনের
+              স্ক্রিনে সুন্দরভাবে
+              কাজ করে।
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         CTA
+    ====================================== -->
+
+    <section class="cta">
+
+      <div class="container">
+
+        <div class="cta-box">
+
+          <div class="cta-content">
+
+            <h2>
+              আপনার পছন্দের
+              কনটেন্ট আবিষ্কার করুন
+            </h2>
+
+            <p>
+              NightWave-এর আধুনিক
+              সার্চ ও ক্যাটাগরি
+              অভিজ্ঞতা ব্যবহার করে
+              আপনার পছন্দের সংগ্রহ
+              খুঁজে নিন।
+            </p>
+
+            <a
+              href="#home"
+              class="cta-button"
+            >
+              এখনই এক্সপ্লোর করুন →
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer id="about">
+
+    <div class="container">
+
+      <div class="footer-top">
+
+        <div>
+
+          <a
+            href="#home"
+            class="brand"
+          >
+
+            <span class="brand-mark">
+              N
+            </span>
+
+            <span>
+              NightWave
+            </span>
+
+          </a>
+
+          <p class="footer-description">
+
+            প্রাপ্তবয়স্ক ব্যবহারকারীদের জন্য
+            একটি আধুনিক কনটেন্ট ডিসকভারি
+            প্ল্যাটফর্মের ডেমো ল্যান্ডিং পেজ।
+
+          </p>
+
+        </div>
+
+        <div class="footer-links">
+
+          <a href="#">
+            Terms
+          </a>
+
+          <a href="#">
+            Privacy
+          </a>
+
+          <a href="#">
+            Content Policy
+          </a>
+
+          <a href="#">
+            DMCA
+          </a>
+
+          <a href="#">
+            Contact
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <p>
+          © 2026 NightWave.
+          All rights reserved.
+        </p>
+
+        <p>
+          Adults only — 18+
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =====================================
+       TOAST
+  ====================================== -->
+
+  <div
+    class="toast"
+    id="toast"
+  >
+    সার্চ ফলাফল শিগগিরই দেখানো হবে।
+  </div>
+
+
+  <!-- =====================================
+       JAVASCRIPT
+  ====================================== -->
+
+  <script>
+
+    /* =====================================
+       AGE GATE
+    ====================================== */
+
+    const ageGate =
+      document.getElementById(
+        "ageGate"
+      );
+
+    const ageYes =
+      document.getElementById(
+        "ageYes"
+      );
+
+    const ageNo =
+      document.getElementById(
+        "ageNo"
+      );
+
+
+    /*
+      আগে বয়স নিশ্চিত করা থাকলে
+      Age Gate দেখাবে না।
+    */
+
+    if (
+      localStorage.getItem(
+        "nightwaveAgeVerified"
+      ) === "yes"
+    ) {
+
+      ageGate.style.display =
+        "none";
+
+      document.body.classList.remove(
+        "locked"
+      );
+
+    }
+
+
+    /*
+      ১৮+ নিশ্চিত করা
+    */
+
+    ageYes.addEventListener(
+      "click",
+      function () {
+
+        localStorage.setItem(
+          "nightwaveAgeVerified",
+          "yes"
+        );
+
+        ageGate.style.display =
+          "none";
+
+        document.body.classList.remove(
+          "locked"
+        );
+
+      }
+    );
+
+
+    /*
+      ১৮ বছরের কম হলে
+      অন্য পেজে পাঠানো।
+    */
+
+    ageNo.addEventListener(
+      "click",
+      function () {
+
+        document.body.innerHTML = `
+
+          <div
+            style="
+              min-height:100vh;
+              display:grid;
+              place-items:center;
+              padding:25px;
+              background:#090a10;
+              color:white;
+              font-family:system-ui;
+              text-align:center;
+            "
+          >
+
+            <div>
+
+              <div
+                style="
+                  font-size:60px;
+                  margin-bottom:15px;
+                "
+              >
+                🔞
+              </div>
+
+              <h1>
+                প্রবেশ অনুমোদিত নয়
+              </h1>
+
+              <p
+                style="
+                  color:#9ba2b5;
+                  margin-top:12px;
+                  line-height:1.7;
+                "
+              >
+                এই ওয়েবসাইটটি শুধুমাত্র
+                ১৮ বছর বা তার বেশি বয়সীদের
+                জন্য।
+              </p>
+
+            </div>
+
+          </div>
+
+        `;
+
+      }
+    );
+
+
+    /* =====================================
+       DEMO CONTENT DATA
+    ====================================== */
+
+    const contentItems = [
+
+      {
+        title:
+          "Trending Collection — Demo Preview",
+
+        category:
+          "TRENDING",
+
+        views:
+          "24K views",
+
+        time:
+          "আজ",
+
+        image:
+          "https://picsum.photos/seed/nightwave1/800/500"
+      },
+
+      {
+        title:
+          "New Release — Featured Preview",
+
+        category:
+          "NEW",
+
+        views:
+          "18K views",
+
+        time:
+          "১ দিন আগে",
+
+        image:
+          "https://picsum.photos/seed/nightwave2/800/500"
+      },
+
+      {
+        title:
+          "Popular Collection — Demo",
+
+        category:
+          "POPULAR",
+
+        views:
+          "43K views",
+
+        time:
+          "২ দিন আগে",
+
+        image:
+          "https://picsum.photos/seed/nightwave3/800/500"
+      },
+
+      {
+        title:
+          "Premium Selection — Preview",
+
+        category:
+          "PREMIUM",
+
+        views:
+          "12K views",
+
+        time:
+          "৩ দিন আগে",
+
+        image:
+          "https://picsum.photos/seed/nightwave4/800/500"
+      },
+
+      {
+        title:
+          "Editor's Choice — Featured",
+
+        category:
+          "FEATURED",
+
+        views:
+          "31K views",
+
+        time:
+          "৪ দিন আগে",
+
+        image:
+          "https://picsum.photos/seed/nightwave5/800/500"
+      },
+
+      {
+        title:
+          "Most Viewed — Collection",
+
+        category:
+          "TOP",
+
+        views:
+          "67K views",
+
+        time:
+          "৫ দিন আগে",
+
+        image:
+          "https://picsum.photos/seed/nightwave6/800/500"
+      },
+
+      {
+        title:
+          "Latest Trending Preview",
+
+        category:
+          "TRENDING",
+
+        views:
+          "29K views",
+
+        time:
+          "১ সপ্তাহ আগে",
+
+        image:
+          "https://picsum.photos/seed/nightwave7/800/500"
+      },
+
+      {
+        title:
+          "Recommended Collection",
+
+        category:
+          "RECOMMENDED",
+
+        views:
+          "15K views",
+
+        time:
+          "১ সপ্তাহ আগে",
+
+        image:
+          "https://picsum.photos/seed/nightwave8/800/500"
+      }
+
+    ];
+
+
+    /* =====================================
+       CREATE CONTENT CARDS
+    ====================================== */
+
+    const contentGrid =
+      document.getElementById(
+        "contentGrid"
+      );
+
+
+    function renderContent(
+      data = contentItems
+    ) {
+
+      contentGrid.innerHTML =
+        data.map(
+          item => `
+
+          <article
+            class="content-card"
+          >
+
+            <a href="#">
+
+              <div
+                class="content-image"
+              >
+
+                <img
+                  src="${item.image}"
+                  alt="${item.title}"
+                  loading="lazy"
+                >
+
+                <span
+                  class="content-label"
+                >
+                  ${item.category}
+                </span>
+
+              </div>
+
+              <div
+                class="content-info"
+              >
+
+                <h3
+                  class="content-title"
+                >
+                  ${item.title}
+                </h3>
+
+                <div
+                  class="content-meta"
+                >
+
+                  <span>
+                    ${item.views}
+                  </span>
+
+                  <span>
+                    ${item.time}
+                  </span>
+
+                </div>
+
+              </div>
+
+            </a>
+
+          </article>
+
+        `
+        )
+        .join("");
+
+    }
+
+
+    renderContent();
+
+
+    /* =====================================
+       SEARCH
+    ====================================== */
+
+    const heroSearch =
+      document.getElementById(
+        "heroSearch"
+      );
+
+    const searchInput =
+      document.getElementById(
+        "searchInput"
+      );
+
+    const toast =
+      document.getElementById(
+        "toast"
+      );
+
+
+    function showToast(
+      message
+    ) {
+
+      toast.textContent =
+        message;
+
+      toast.classList.add(
+        "show"
+      );
+
+      setTimeout(
+        function () {
+
+          toast.classList.remove(
+            "show"
+          );
+
+        },
+        2500
+      );
+
+    }
+
+
+    heroSearch.addEventListener(
+      "submit",
+      function (event) {
+
+        event.preventDefault();
+
+        const query =
+          searchInput.value
+            .trim()
+            .toLowerCase();
+
+
+        if (!query) {
+
+          showToast(
+            "সার্চ করার জন্য কিছু লিখুন।"
+          );
+
+          return;
+
+        }
+
+
+        const results =
+          contentItems.filter(
+            item =>
+
+              item.title
+                .toLowerCase()
+                .includes(query)
+
+              ||
+
+              item.category
+                .toLowerCase()
+                .includes(query)
+
+          );
+
+
+        document
+          .getElementById(
+            "featured"
+          )
+          .scrollIntoView(
+            {
+              behavior:
+                "smooth"
+            }
+          );
+
+
+        if (
+          results.length > 0
+        ) {
+
+          renderContent(
+            results
+          );
+
+          showToast(
+            `${results.length}টি ফলাফল পাওয়া গেছে।`
+          );
+
+        } else {
+
+          renderContent(
+            contentItems
+          );
+
+          showToast(
+            "কোনো মিল পাওয়া যায়নি। সব কনটেন্ট দেখানো হচ্ছে।"
+          );
+
+        }
+
+      }
+    );
+
+
+    /* =====================================
+       POPULAR SEARCH BUTTONS
+    ====================================== */
+
+    document
+      .querySelectorAll(
+        "[data-search]"
+      )
+      .forEach(
+        button => {
+
+          button.addEventListener(
+            "click",
+            function () {
+
+              searchInput.value =
+                button.dataset.search;
+
+              heroSearch.requestSubmit();
+
+            }
+          );
+
+        }
+      );
+
+
+    /* =====================================
+       MOBILE MENU
+    ====================================== */
+
+    document
+      .getElementById(
+        "menuButton"
+      )
+      .addEventListener(
+        "click",
+        function () {
+
+          showToast(
+            "মোবাইল মেনু পরে যোগ করতে পারবেন।"
+          );
+
+        }
+      );
+
+  </script>
+
+</body>
+  </html>
